@@ -1,3 +1,7 @@
+import './App.css'
+import WeatherForecast from './components/WeatherForecast'
+
+
 const App = () => {
  const weatherForecasts = [
   {
@@ -41,7 +45,11 @@ const App = () => {
   <>
     <h1>Local Weather</h1>
     <section className="weather-list">
-      // Weather data here
+      {
+        weatherForecasts.map((forecast)=>{
+          return < WeatherForecast day={forecast.day} img={forecast.img} imgAlt={forecast.imgAlt} conditions={forecast.conditions} time={forecast.time} />
+        })
+      }
     </section>
   </>
 
